@@ -36,7 +36,6 @@ supabase db push
 ```env
 NEXT_PUBLIC_SUPABASE_URL=https://ouhddgiiomostkresesb.supabase.co
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=<Supabase publishable key>
-ADMIN_EMAIL=ahmedelhor446@gmail.com
 GROK_API_KEY=<Grok API key>
 SUPABASE_SERVICE_ROLE_KEY=<Supabase service role key — Server-side only>
 NEXT_PUBLIC_MUSIC_URL=<رابط ملف الموسيقى عند توفيره>
