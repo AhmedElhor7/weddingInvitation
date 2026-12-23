@@ -1,6 +1,9 @@
-import type { WeddingSettingsFull } from './wedding';
+import type { WeddingSettingsFull, WeddingSettingsUpdateInput } from './wedding';
 import type { RSVPRecord } from './rsvp';
 import type { AdminGuestMessage } from './guest-message';
+
+export type SettingsFieldName = keyof WeddingSettingsUpdateInput;
+export type SettingsFieldHandler = (field: SettingsFieldName, value: string | null) => void;
 
 export interface AdminDashboardData {
   settings: WeddingSettingsFull;
