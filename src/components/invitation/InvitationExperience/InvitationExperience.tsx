@@ -2,6 +2,7 @@
 
 import { useCallback, useState } from 'react';
 import { SectionNavigation } from '@/components/common/SectionNavigation/SectionNavigation';
+import { ChatbotWidget } from '@/components/invitation/chatbot/ChatbotWidget/ChatbotWidget';
 import { Countdown } from '@/components/invitation/countdown/Countdown/Countdown';
 import { GuestMessagesSection } from '@/components/invitation/guest-messages/GuestMessagesSection/GuestMessagesSection';
 import { InvitationContentSection } from '@/components/invitation/invitation-content/InvitationContentSection/InvitationContentSection';
@@ -53,6 +54,7 @@ export function InvitationExperience({ settings }: InvitationExperienceProps) {
         <GuestMessagesSection refreshToken={messagesRefresh} />
       </div>
       <MusicPlayer isPlaying={isPlaying} hasSource={hasSource} onToggle={toggle} />
+      <ChatbotWidget dateRevealed={revealDate !== null} />
     </div>
   );
 }
