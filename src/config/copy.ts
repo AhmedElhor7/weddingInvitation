@@ -1,0 +1,32 @@
+export const approvedCopy = {
+  bismillah: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
+  enterInvitation: 'ادخلوا لتشاركونا فرحتنا',
+  quranicVerse:
+    'وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنْفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ',
+  quranicReference: 'سورة الروم · الآية ٢١',
+  invitationTitle: 'دعوة زفاف',
+  conjunction: 'و',
+  invitationBody:
+    'بفضل الله وكرمه، نتشرف بدعوتكم لمشاركتنا فرحة زفافنا، راجين من الله أن يجعل اجتماعنا بداية حياة يملؤها الود والرحمة والبركة.',
+  timePrefix: 'موعدنا معكم',
+  placeholderDetails: 'تفاصيل الموعد والمكان ستُضاف لاحقًا.',
+  closingWish: 'حضوركم يزيد فرحتنا، ودعاؤكم أجمل هدية.',
+  scratchInstruction: 'موعد فرحتنا مخبأ هنا... قوموا بالخربشة لاكتشافه!',
+  scratchAccessibleAction: 'اكشف الموعد بطريقة أخرى',
+  revealHeading: 'موعد لقائنا هو...',
+  rsvpSuccess: 'شكرًا لكم، تم تسجيل ردّكم، ولا تنسونا من صالح دعائكم.',
+  attendanceYes: 'نعم، سأحضر',
+  attendanceNo: 'أعتذر عن الحضور',
+  guestMessagesTitle: 'كلمات من أحبابنا',
+  chatbotName: 'اسألني أسهل',
+  chatbotWelcome:
+    'مرحبًا بكم! أنا اسألني أسهل، مساعدكم الذكي للإجابة عن استفساراتكم حول زفاف أحمد الحر. يسعدني مساعدتكم!',
+  shareInvitation: 'مشاركة الدعوة',
+  googleMapsAction: 'الوصول إلى القاعة',
+  whatsappAction: 'تواصل معنا عبر WhatsApp',
+  calendarAction: 'إضافة إلى التقويم',
+  attendanceCategoryYes: 'سيحضرون',
+  attendanceCategoryNo: 'لن يحضروا',
+  closingMessageOne: 'نسأل الله أن يديم عليكم الأفراح، ولا تنسونا من صالح دعائكم.',
+  closingMessageTwo: 'شكرًا لحضوركم ومشاركتنا فرحتنا.',
+} as const;

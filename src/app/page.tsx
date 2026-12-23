@@ -1,12 +1,9 @@
-import { PageShell } from '@/components/common/PageShell/PageShell';
+import { InvitationExperience } from '@/components/invitation/InvitationExperience/InvitationExperience';
+import { getPublicWeddingSettings } from '@/lib/services/wedding-settings.service';
 
-export default function HomePage() {
-  return (
-    <PageShell>
-      <div className="text-center">
-        <p className="font-amiri text-4xl text-gold sm:text-5xl">دعوة زفاف</p>
-        <p className="mt-4 font-tajawal text-sm text-muted">جارٍ تجهيز الدعوة...</p>
-      </div>
-    </PageShell>
-  );
+export const dynamic = 'force-dynamic';
+
+export default async function HomePage() {
+  const settings = await getPublicWeddingSettings();
+  return <InvitationExperience settings={settings} />;
 }
