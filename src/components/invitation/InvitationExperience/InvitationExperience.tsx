@@ -3,9 +3,11 @@
 import { useCallback, useState } from 'react';
 import { SectionNavigation } from '@/components/common/SectionNavigation/SectionNavigation';
 import { Countdown } from '@/components/invitation/countdown/Countdown/Countdown';
+import { GuestMessagesSection } from '@/components/invitation/guest-messages/GuestMessagesSection/GuestMessagesSection';
 import { InvitationContentSection } from '@/components/invitation/invitation-content/InvitationContentSection/InvitationContentSection';
 import { MusicPlayer } from '@/components/invitation/music/MusicPlayer/MusicPlayer';
 import { PalaceGate } from '@/components/invitation/palace-gate/PalaceGate/PalaceGate';
+import { RSVPSection } from '@/components/invitation/rsvp/RSVPSection/RSVPSection';
 import { ScratchReveal } from '@/components/invitation/scratch-reveal/ScratchReveal/ScratchReveal';
 import { invitationSections } from '@/config/navigation';
 import { useBackgroundMusic } from '@/hooks/useBackgroundMusic';
@@ -15,10 +17,15 @@ import type { InvitationExperienceProps } from './InvitationExperience.types';
 export function InvitationExperience({ settings }: InvitationExperienceProps) {
   const [hasEntered, setHasEntered] = useState(false);
   const [revealDate, setRevealDate] = useState<WeddingRevealDate | null>(null);
+  const [messagesRefresh, setMessagesRefresh] = useState(0);
   const { hasSource, isPlaying, start, toggle } = useBackgroundMusic();
 
   const handleRevealed = useCallback((date: WeddingRevealDate) => {
     setRevealDate(date);
+  }, []);
+
+  const handleRSVPSubmitted = useCallback(() => {
+    setMessagesRefresh((value) => value + 1);
   }, []);
 
   if (!hasEntered) {
@@ -42,6 +49,8 @@ export function InvitationExperience({ settings }: InvitationExperienceProps) {
         <InvitationContentSection settings={settings} />
         <ScratchReveal onRevealed={handleRevealed} />
         <Countdown revealDate={revealDate} />
+        <RSVPSection onSubmitted={handleRSVPSubmitted} />
+        <GuestMessagesSection refreshToken={messagesRefresh} />
       </div>
       <MusicPlayer isPlaying={isPlaying} hasSource={hasSource} onToggle={toggle} />
     </div>
