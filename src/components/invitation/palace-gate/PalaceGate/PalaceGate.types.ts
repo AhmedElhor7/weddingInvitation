@@ -3,4 +3,6 @@ export interface PalaceGateProps {
   brideName: string;
   onEnter: () => void;
   onComplete: () => void;
+  imageSrc?: string;
+  videoSrc?: string | null;
 }

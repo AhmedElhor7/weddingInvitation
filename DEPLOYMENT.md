@@ -40,6 +40,7 @@ GROQ_API_KEY=<Groq API key>
 GROQ_MODEL=openai/gpt-oss-20b
 SUPABASE_SERVICE_ROLE_KEY=<Supabase service role key — Server-side only>
 NEXT_PUBLIC_MUSIC_URL=<رابط ملف الموسيقى عند توفيره>
+NEXT_PUBLIC_PALACE_VIDEO_URL=<اختياري: رابط فيديو محلي محسّن لخلفية القصر>
 ```
 
 يستخدم المساعد الذكي «اسألني أسهل» مزوّد Groq تلقائيًا عند ضبط `GROQ_API_KEY`، ويمكن بديلًا ضبط `GROK_API_KEY` لاستخدام Grok.
@@ -51,3 +52,8 @@ NEXT_PUBLIC_MUSIC_URL=<رابط ملف الموسيقى عند توفيره>
 2. ضبط متغيرات البيئة ثم النشر.
 3. التأكد من أن `/` مفتوح للزوار دون تسجيل دخول، وأن `/admin` يتطلب Google لحساب الإدارة المعتمد فقط.
 4. إدخال تاريخ الزفاف والوقت والمكان وأرقام التواصل من `/admin` دون تعديل الكود.
+
+## ٥. أصول شاشة القصر
+
+- صورة القصر الخلفية موجودة محليًا في `public/images/hero/palace-courtyard.webp` (من صورة Alhambra على Pexels، محسّنة بصيغة WebP).
+- لاحقًا يمكن إضافة فيديو محلي محسّن في `public/videos/palace-courtyard.mp4` وضبط `NEXT_PUBLIC_PALACE_VIDEO_URL=/videos/palace-courtyard.mp4`؛ يعمل بصوت مكتوم مع صورة القصر كـ poster، دون أي مؤثرات صوتية إضافية.
