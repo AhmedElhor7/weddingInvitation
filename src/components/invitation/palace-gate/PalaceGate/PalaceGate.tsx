@@ -32,13 +32,13 @@ export function PalaceGate({
     };
   }, []);
 
-  const handleEnter = useCallback(() => {
+  const startEntrance = useCallback(() => {
     if (isOpen) return;
     setIsOpen(true);
     onEnter();
 
-    const namesDelay = prefersReducedMotion ? 150 : 1150;
-    const completeDelay = prefersReducedMotion ? 450 : 2850;
+    const namesDelay = prefersReducedMotion ? 150 : 1550;
+    const completeDelay = prefersReducedMotion ? 450 : 2900;
 
     timers.current.push(
       setTimeout(() => setShowNames(true), namesDelay),
@@ -58,7 +58,11 @@ export function PalaceGate({
       <PalaceIntroHeader isOpen={isOpen} reducedMotion={prefersReducedMotion} />
 
       <div className="relative z-20 flex w-full min-h-0 flex-1 items-center justify-center py-2">
-        <PalaceDoorPair isOpen={isOpen} reducedMotion={prefersReducedMotion} />
+        <PalaceDoorPair
+          isOpen={isOpen}
+          reducedMotion={prefersReducedMotion}
+          onEnter={startEntrance}
+        />
         <PalaceNamesReveal
           groomName={groomName}
           brideName={brideName}
@@ -74,7 +78,7 @@ export function PalaceGate({
         aria-hidden={isOpen}
       >
         <EnterInvitationButton
-          onEnter={handleEnter}
+          onEnter={startEntrance}
           disabled={isOpen}
           className="border border-goldLight/80 px-8 py-3.5 shadow-palace sm:px-10 sm:text-lg"
         />
