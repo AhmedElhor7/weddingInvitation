@@ -36,12 +36,14 @@ supabase db push
 ```env
 NEXT_PUBLIC_SUPABASE_URL=https://ouhddgiiomostkresesb.supabase.co
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=<Supabase publishable key>
-GROK_API_KEY=<Grok API key>
+GROQ_API_KEY=<Groq API key>
+GROQ_MODEL=openai/gpt-oss-20b
 SUPABASE_SERVICE_ROLE_KEY=<Supabase service role key — Server-side only>
 NEXT_PUBLIC_MUSIC_URL=<رابط ملف الموسيقى عند توفيره>
 ```
 
-لا تضع `SUPABASE_SERVICE_ROLE_KEY` أو `GROK_API_KEY` كمتغيرات عامة للعميل.
+يستخدم المساعد الذكي «اسألني أسهل» مزوّد Groq تلقائيًا عند ضبط `GROQ_API_KEY`، ويمكن بديلًا ضبط `GROK_API_KEY` لاستخدام Grok.
+لا تضع `SUPABASE_SERVICE_ROLE_KEY` أو `GROQ_API_KEY` أو `GROK_API_KEY` كمتغيرات عامة للعميل.
 
 ## ٤. النشر على Vercel
 

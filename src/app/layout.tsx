@@ -28,8 +28,9 @@ interface RootLayoutProps {
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <html lang="ar" dir="rtl" className={`${amiri.variable} ${tajawal.variable}`}>
-      <body>{children}</body>
+    <html lang="ar" dir="rtl" className={`${amiri.variable} ${tajawal.variable}`} suppressHydrationWarning>
+      {/* Browser extensions may inject attributes on <body> before hydration. */}
+      <body suppressHydrationWarning>{children}</body>
     </html>
   );
 }
