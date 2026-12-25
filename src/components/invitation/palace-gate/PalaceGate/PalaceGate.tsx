@@ -8,7 +8,6 @@ import { approvedCopy } from '@/config/copy';
 import type { PalaceGateProps } from './PalaceGate.types';
 
 const DEFAULT_VIDEO_SRC = '/videos/hero/palace-entrance-opening.mp4';
-const DEFAULT_POSTER_SRC = '/images/hero/palace-entrance-poster.webp';
 
 export function PalaceGate({
   groomName,
@@ -16,7 +15,6 @@ export function PalaceGate({
   onEnter,
   onComplete,
   videoSrc = DEFAULT_VIDEO_SRC,
-  posterSrc = DEFAULT_POSTER_SRC,
 }: PalaceGateProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const completedRef = useRef(false);
@@ -89,13 +87,23 @@ export function PalaceGate({
       <video
         ref={videoRef}
         className="absolute inset-0 h-full w-full object-cover object-[center_45%] sm:object-center"
-        poster={posterSrc}
-        preload="metadata"
+        preload="auto"
         playsInline
         muted
         onEnded={handleEnded}
         onError={handleVideoError}
-        onLoadedMetadata={() => setPlaybackError(null)}
+        onLoadedData={() => {
+          // Ensure the first frame is painted when no poster image is used.
+          const video = videoRef.current;
+          if (video && !startedRef.current && video.currentTime === 0) {
+            try {
+              video.currentTime = 0.001;
+            } catch {
+              // Ignore seek errors before metadata/frame is ready.
+            }
+          }
+          setPlaybackError(null);
+        }}
       >
         <source src={videoSrc} type="video/mp4" />
       </video>

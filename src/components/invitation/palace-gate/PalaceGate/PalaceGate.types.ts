@@ -4,6 +4,5 @@
   onEnter: () => void;
   onComplete: () => void;
   videoSrc?: string;
-  posterSrc?: string;
 }
 
