@@ -1,4 +1,4 @@
-@tailwind base;
+﻿@tailwind base;
 @tailwind components;
 @tailwind utilities;
 
@@ -36,28 +36,6 @@
   animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
   box-shadow: 0 0 10px rgba(214, 185, 120, 0.75);
-}
-
-/* Exact aspect ratio of the photographed palace door (335 x 597). */
-.palace-photo-door {
-  height: min(68dvh, calc(88vw * 597 / 335), 780px);
-  max-height: 100%;
-  max-width: 88vw;
-  aspect-ratio: 335 / 597;
-}
-
-@media (min-width: 640px) {
-  .palace-photo-door {
-    height: min(74dvh, calc(82vw * 597 / 335), 800px);
-    max-width: 82vw;
-  }
-}
-
-@media (min-width: 1024px) {
-  .palace-photo-door {
-    height: min(76dvh, calc(62vw * 597 / 335), 820px);
-    max-width: 62vw;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

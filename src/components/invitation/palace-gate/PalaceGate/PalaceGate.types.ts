@@ -1,8 +1,9 @@
-export interface PalaceGateProps {
+﻿export interface PalaceGateProps {
   groomName: string;
   brideName: string;
   onEnter: () => void;
   onComplete: () => void;
-  imageSrc?: string;
-  videoSrc?: string | null;
+  videoSrc?: string;
+  posterSrc?: string;
 }
+
